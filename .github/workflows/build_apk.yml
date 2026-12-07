@@ -1,0 +1,29 @@
+name: Build APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - run: |
+          unzip -o "say_expense_app*.zip"
+          cd say_expense_app
+          cp android/app/src/main/AndroidManifest.xml /tmp/m.xml
+          flutter create . --platforms=android
+          cp /tmp/m.xml android/app/src/main/AndroidManifest.xml
+          flutter pub get
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nady-bouly-apk
+          path: say_expense_app/build/app/outputs/flutter-apk/app-release.apk
