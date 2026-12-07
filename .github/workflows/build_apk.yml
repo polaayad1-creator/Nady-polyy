@@ -18,6 +18,7 @@ jobs:
       - run: |
           unzip -o "say_expense_app*.zip"
           cd say_expense_app
+          sed -i 's/intl: \^0.19.0/intl: any/' pubspec.yaml
           cp android/app/src/main/AndroidManifest.xml /tmp/m.xml
           flutter create . --platforms=android
           cp /tmp/m.xml android/app/src/main/AndroidManifest.xml
