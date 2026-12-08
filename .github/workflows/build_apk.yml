@@ -24,6 +24,7 @@ jobs:
           sed -i "s/limit.clamp(200, 15000)/limit.clamp(200.0, 15000.0).toDouble()/" lib/screens/budgets_screen.dart
           sed -i "s/(val \/ 100).round() \* 100/((val \/ 100).round() * 100).toDouble()/" lib/screens/budgets_screen.dart
           sed -i "s/clamp(0.0, 1.0) : 0,/clamp(0.0, 1.0).toDouble() : 0.0,/" lib/screens/budgets_screen.dart
+          python3 -c "p='lib/screens/settings_screen.dart'; s=open(p).read().replace('developerName}\n', 'developerName} - '); open(p,'w').write(s)"
           find lib -name "*.dart" -exec sed -i 's/\\\$/$/g' {} +
           cp android/app/src/main/AndroidManifest.xml /tmp/m.xml
           flutter create . --platforms=android
